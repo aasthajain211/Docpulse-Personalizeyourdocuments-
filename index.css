@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-app: #f3f5f9;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f8fafc;
+  --bg-canvas: #e8ecf2;
+  --border: #dfe4ec;
+  --text-primary: #182230;
+  --text-secondary: #536275;
+  --text-muted: #78869a;
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --brand-soft: #eff6ff;
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  --shadow-page: 0 8px 28px rgba(15, 23, 42, 0.1), 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+html.dark {
+  --bg-app: #0b1120;
+  --bg-surface: #131c2e;
+  --bg-surface-2: #192438;
+  --bg-canvas: #090e1a;
+  --border: #25324a;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --brand: #3b82f6;
+  --brand-hover: #60a5fa;
+  --brand-soft: rgba(59, 130, 246, 0.16);
+  --accent: #818cf8;
+  --accent-soft: rgba(129, 140, 248, 0.16);
+  --shadow-page: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+.surface {
+  background: var(--bg-surface);
+  border-color: var(--border);
+}
+.surface-2 {
+  background: var(--bg-surface-2);
+  border-color: var(--border);
+}
+.canvas-desk {
+  background: var(--bg-canvas);
+}
+.text-main {
+  color: var(--text-primary);
+}
+.text-sub {
+  color: var(--text-secondary);
+}
+.text-dim {
+  color: var(--text-muted);
+}
+
+/* Document Page Sheet */
+.page-sheet {
+  background: #ffffff;
+  color: #182230;
+  box-shadow: var(--shadow-page);
+  border-radius: 4px;
+  position: relative;
+  transition: outline-color 0.15s ease;
+  margin: 0 auto 24px auto;
+  overflow: hidden;
+}
+.page-sheet.active-page {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.doc-editable {
+  width: 100%;
+  min-height: 100%;
+  padding: 56px 60px;
+  outline: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #1e293b;
+  cursor: text;
+}
+.doc-editable h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  color: #0f172a;
+  line-height: 1.25;
+}
+.doc-editable h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 18px 0 8px 0;
+  color: #1e3a8a;
+  line-height: 1.3;
+}
+.doc-editable p {
+  margin: 0 0 10px 0;
+}
+.doc-editable ul,
+.doc-editable ol {
+  margin: 6px 0 12px 22px;
+  padding: 0;
+}
+.doc-editable ul {
+  list-style-type: disc;
+}
+.doc-editable ol {
+  list-style-type: decimal;
+}
+.doc-editable li {
+  margin-bottom: 4px;
+}
+
+/* Floating Annotation Box on Pages */
+.pdf-annotation {
+  position: absolute;
+  min-width: 150px;
+  max-width: 85%;
+  border: 1.5px dashed #2563eb;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 6px;
+  padding: 6px 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 15;
+}
+.pdf-annotation-handle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: move;
+  user-select: none;
+  margin-bottom: 3px;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.15);
+  padding-bottom: 2px;
+}
+.pdf-annotation-body {
+  outline: none;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #0f172a;
+  min-height: 22px;
+}
+
+@media print {
+  header,
+  .ribbon-bar,
+  .sidebar-left,
+  .sidebar-right,
+  footer,
+  .page-overlay-controls {
+    display: none !important;
+  }
+  body {
+    overflow: visible;
+    height: auto;
+    background: #fff;
+  }
+  .canvas-desk {
+    background: #fff !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .page-sheet {
+    box-shadow: none !important;
+    margin: 0 0 12px 0 !important;
+    page-break-after: always;
+    outline: none !important;
+  }
+}
